@@ -19,17 +19,16 @@ struct Node {
 } seg[N];
 ```
 
-
 判断是否右节点：
 0是左节点，1是右节点。自己是否等于父节点的右孩子。
 ```cpp
 int which(int node) { return node == seg[seg[node].p].s[1]; }
 ```
 
-y是父节点，z是爷节点。
-如果爷节点存在，把x挂到z上。
-把x的子树挂到y上。
-把y挂到x上。
+对 $x$ 进行向上旋转操作，考虑 $y$ 是父节点，$z$ 是爷节点：
+- 如果爷节点存在，把 $x$ 挂到 $z$ 上。挂的方向取决于 $y$ 在 $z$ 的哪侧。
+- 把 $x$ 的一棵子树挂到 $y$ 上。挂的方向同 $x$ 在 $y$ 的方向，挂的子树是另一侧的那棵。
+- 把 $y$ 挂到 $x$ 上。
 ```cpp
 void rotate(int x) {
     int y = seg[x].p, z = seg[y].p, r = which(x);
@@ -42,10 +41,10 @@ void rotate(int x) {
 }
 ```
 
-splay，把x转到des的下方：
-只要x的父节点不是des，就需要向上。
-如果x的父节点的父节点不是des，那么需要向上两次：如果xy是一个方向，转y，否则转x。
-再转一次x。
+splay，把 $x$ 转到 $des$ 的下方：
+- 只要 $x$ 的父节点不是 $des$，就需要向上。
+- 如果 $x$ 的父节点的父节点不是 $des$，那么需要向上两次：如果 $x,y$ 是一个方向，转 $y$，否则转 $x$。
+- 再转一次 $x$。
 ```cpp
 void splay(int x, int des) {
     while (seg[x].p != des) {
@@ -57,11 +56,11 @@ void splay(int x, int des) {
 }
 ```
 
-插入一个数key：
-访问到x，起父节点为pa。
-不断向下找x，直到找到或者空。
-如果存在，计数+1；如果不存在，新建一个节点，左右根据大小关系定。
-将x进行splay。
+插入一个数 $key$：
+- 访问到 $x$，起父节点为 $pa$。
+- 不断向下找 $x$，直到找到或者空。
+- 如果存在，计数 $+1$；如果不存在，新建一个节点，左右根据大小关系定。
+- 将 $x$ 进行splay。
 ```cpp
 void ins(int val) {
     int pa = 0, x = root;
@@ -101,8 +100,9 @@ void pushup(int x) { seg[x].size = seg[x].cnt + seg[seg[x].s[0]].size + seg[seg[
 后面部分，3391并不需要，但是3369需要。
 
 删除一个数key：
-找到key的前驱和后继，前驱转到根，后继转到前驱下方，此时后继的左子树就是key。
-将key节点cnt-1，如果归零，就直接删掉。
+- 找到key的前驱和后继，前驱转到根，后继转到前驱下方，此时后继的左子树就是key。
+- 将key节点cnt-1，如果归零，就直接删掉。
+- 将操作的点进行 splay
 ```cpp
 void del(int val) {
     int pre = get_pre(val), suf = get_suf(val);
@@ -118,10 +118,10 @@ void del(int val) {
 ```
 
 查找一个key的节点：
-如果当前结点不等于key，需要继续找。
-如果key>当前节点值，走向右侧，否则走向左侧。
-如果没找到，x是最接近key的节点（可能大也可能小）。
-定位到节点后，splay到根，保证均摊。
+- 如果当前结点不等于key，需要继续找。
+- 如果key>当前节点值，走向右侧，否则走向左侧。
+- 如果没找到，x是最接近key的节点（可能大也可能小）。
+- 定位到节点后，splay到根，保证均摊。
 ```cpp
 void find(int key) {
     int x = root;
@@ -131,7 +131,7 @@ void find(int key) {
 ```
 
 获取key的排名：
-把key转到根，检查左侧的个数。
+- 把key转到根，检查左侧的个数。
 ```cpp
 int get_rk(int val) {
     find(val);
@@ -141,9 +141,9 @@ int get_rk(int val) {
 
 获取某个排名rank的节点：
 检查左子树的size：
-①如果size>=rank，检查左子树。
-②如果size+cnt>=rank，那么根就是结果。
-③如果size+cnt<rank，检查右子树，rank-=size+cnt。
+- 如果 $size>=rank$，检查左子树。
+- 如果 $size+cnt>=rank$，那么根就是结果。
+- 如果 $size+cnt<rank$，检查右子树，$rank-=size+cnt$。
 ```cpp
 int get_node(int rk) {
     int x = root;
@@ -163,8 +163,8 @@ int get_node(int rk) {
 ```
 
 获取某个key的前驱：
-把key转到根，如果根小于key，那么就是结果了（key不存在，这是最接近的了）。
-否则先左一步，再一直向右。
+- 把key转到根，如果根小于key，那么就是结果了（key不存在，这是最接近的了）。
+- 否则先左一步，再一直向右。
 ```cpp
 int get_pre(int key) {
     find(key);
@@ -177,8 +177,8 @@ int get_pre(int key) {
 ```
 
 获取某个key的后继：
-把key转到根，如果根大于key，那么就是结果了（key不存在，这是最接近的了）。
-否则先右一步，再一直向左。
+- 把key转到根，如果根大于key，那么就是结果了（key不存在，这是最接近的了）。
+- 否则先右一步，再一直向左。
 ```cpp
 int get_suf(int key) {
     find(key);
@@ -189,3 +189,5 @@ int get_suf(int key) {
     return x;
 }
 ```
+
+所有的操作的均摊复杂度为 $O(logn)$。
