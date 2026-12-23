@@ -30,6 +30,7 @@ struct Node {
 ```
 
 懒标记下传
+
 ```cpp
 void pushdown(int x) {
     if (tr[x].flag) {
@@ -41,16 +42,19 @@ void pushdown(int x) {
 ```
 
 子树信息更新到父节点
+
 ```cpp
 void pushup(int x) { tr[x].sum = tr[x].v ^ tr[ls(x)].sum ^ tr[rs(x)].sum; }
 ```
 
 判断自己是否为右儿子
+
 ```cpp
 int which(int node) { return node == rs(tr[node].p); }
 ```
 
 判断自己是否为某个实链的根。
+
 ```cpp
 bool isroot(int x) {
     int y = tr[x].p;
@@ -67,6 +71,7 @@ $x$ 父节点为 $y$，$y$ 父节点为 $z$。
 只旋转到 $x$ 所在实链的顶部，而非整个树。
 
 这里判定 $y$ 非根而非 $z$ 为空，虽然本质上 $z$ 为空也可以写作 $y$ 为根。
+
 ```cpp
 void rotate(int x) {
     int y = tr[x].p, z = tr[y].p, r = which(x);
@@ -82,6 +87,7 @@ void rotate(int x) {
 处理 $x$ 的信息之前，必须把他前面所有点的懒标记下传到 $x$。这里可以递归处理。
 
 此为一般 splay 中没有的部分。
+
 ```cpp
 void pushall(int x) {
     if (!isroot(x)) pushall(tr[x].p);
@@ -90,6 +96,7 @@ void pushall(int x) {
 ```
 
 传统的 splay 直接从根开始向下处理，而这里的 splay 从其所在的实链开始向下传。
+
 ```cpp
 void splay(int x) {
     pushall(x);
@@ -112,6 +119,7 @@ $rs(x)=y$ 之后，$y$ 所在实链和 $x$ 就连通了。隐含 $x$ 和原来�
 注意 $ls(y)$ 并没有被切掉，其取值小于 $y$，实际就是从 $y$ 到 $x$ 之间的结点。
 
 逐步向上做，直到 $x$ 跑出树外，此时，初始的 $x$ 就连到了所在辅助树的总根，为后面 $x$ 的转动做准备。
+
 ```cpp
 void access(int x) {
     int y;
@@ -128,6 +136,7 @@ void access(int x) {
 首先连通 $x$ 到总根的实链路径，然后把 $x$ 转到总根。
 
 转完后，$x$ 由下面提到根节点，因此当前实链深度信息全部要反过来，就维护深度信息的 splay 来说，就是交换左右子树，通过懒标记打 $1$ 实现。
+
 ```cpp
 void makeroot(int x) {
     access(x);
@@ -141,6 +150,7 @@ void makeroot(int x) {
 原树的根一定在最上层的 splay 内（包含深度最浅的点）。
 
 因为 splay 维护的深度信息，$x$ 转到根后，一直向左就是最浅的。
+
 ```cpp
 int findroot(int x) {
     access(x);
@@ -156,6 +166,7 @@ int findroot(int x) {
 把 $x$ 作为原树的根，打通 $y$ 到 $x$ 的路径，把 $y$ 转到顶点。此时 $y$ 作为辅助树的根，保存有 $x-y$ 路径上的权值。
 
 此处必须对 $y$ 进行旋转，因为 $x$ 虽然 makeroot 之后是根（既是原树也是辅助树），但是在 $access(y)$ 之后，可能已经不是辅助树的根了。
+
 ```cpp
 void split(int x, int y) {
     makeroot(x);
@@ -171,6 +182,7 @@ void split(int x, int y) {
 将 $y$ 连通总根，如果 $y$ 节点所在树的总根不是 $x$，那么说明 $x$ 和 $y$ 不在一棵树，可以连通。
 
 因为 $x$ 没有父节点，可以将 $x$ 的父节点设置为 $y$。
+
 ```cpp
 void link(int x, int y) {
     makeroot(x);
@@ -183,6 +195,7 @@ void link(int x, int y) {
 首先将 $x$ 设置为辅助树的总根。
 
 如果 $y$ 所在的树总根是 $x$ 且 $y$ 的父节点就是 $x$。
+
 ```cpp
 void cut(int x, int y) {
     makeroot(x);

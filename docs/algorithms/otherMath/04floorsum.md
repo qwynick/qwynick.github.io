@@ -8,6 +8,7 @@ catagory: otherMath
 给出 $n,m,a,b$，求 $\sum_{i=0}^{n-1} \lfloor \frac{a \times i + b}{m} \rfloor$。
 
 ## $a \ge 0,b \ge 0$ 的情况。
+
 若 $a \ge m$，可以先把整除部分拿出来，结果为 $\lfloor a/m \rfloor  \frac{n(n-1)}{2}$
 
 若 $b \ge m$，可以先把整除部分拿出来，结果为 $\lfloor b/m \rfloor n$。

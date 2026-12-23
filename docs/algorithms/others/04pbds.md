@@ -16,10 +16,13 @@ pbds 主要有三个数据结构：堆、平衡树、哈希表。
 哈希表主要是 gp_hash_table 比 unordered_set/unordered_map 快。
 
 ## 堆
+
 ```cpp
 #include <ext/pb_ds/priority_queue.hpp>
 ```
+
 主要是引入了配对堆，定义方式为：
+
 ```cpp
 __gnu_pbds::priority_queue<pii, less<>, pairing_heap_tag> pq;
 ```
@@ -29,6 +32,7 @@ __gnu_pbds::priority_queue<pii, less<>, pairing_heap_tag> pq;
 第三个参数表示堆的类型，此为配对堆。默认为配对堆。
 
 配对堆在 push 的时候会返回一个迭代器，可以通过此迭代器对堆中数据进行修改，修改完后会自动调整。
+
 ```cpp
     __gnu_pbds::priority_queue<int> pq;
     auto p = pq.push(1);
@@ -38,22 +42,32 @@ __gnu_pbds::priority_queue<pii, less<>, pairing_heap_tag> pq;
     pq.erase(p);
     cout << pq.size() << ' ' << pq.top() << '\n';
 ```
+
 配对堆支持堆内元素修改和删除，关键是可以 $O(1)$ 合并堆。
+
 如果把 tag 换成 binary_heap_tag 就是最普通也最快的堆。但是实测与 std 的堆没有明显差异。
 
 ## 平衡树
+
 ```cpp
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
 ```
+
 主要是加入了求 key 的排名和排名的 key 功能，定义方式为：
+
 ```cpp
 __gnu_pbds::tree<int, int, less<>, rb_tree_tag, tree_order_statistics_node_update> mp;
 ```
+
 第一个参数表示key的数据类型。
+
 第二个参数表示value的类型。如果不需要value，则第二参数设置为null_type。
+
 第三个参数表示平衡树的排序逻辑，此为升序。默认升序。
+
 第四个参数表示平衡树的类型，此为红黑树。默认红黑树。
+
 第五个参数表示额外的功能，此为开启排名功能。默认无此功能。
 
 ```cpp
@@ -62,6 +76,7 @@ __gnu_pbds::tree<int, int, less<>, rb_tree_tag, tree_order_statistics_node_updat
     cout << *st.find_by_order(0) << ' ' << *st.find_by_order(3) << '\n';
     cout << st.order_of_key(1) << ' ' << st.order_of_key(6) << '\n';
 ```
+
 - find_by_order 最小的编号是 $0$。
 - order_of_key 是查有几个数比 key 小，或者说 key 插入后排第几（从 $0$ 开始排）。
 
@@ -69,13 +84,15 @@ __gnu_pbds::tree<int, int, less<>, rb_tree_tag, tree_order_statistics_node_updat
 
 测试性能不如 map，因此如果不需要排名功能，直接用 map 即可。
 
-哈希表：
+## 哈希表
+
 ```cpp
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/hash_policy.hpp>
 ```
 
 就正常使用即可
+
 ```cpp
     __gnu_pbds::cc_hash_table<int, null_type> cht;
     __gnu_pbds::gp_hash_table<int, null_type> ght;

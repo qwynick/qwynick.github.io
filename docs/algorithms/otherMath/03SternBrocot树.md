@@ -48,12 +48,15 @@ $L=\frac{2}{5},R=\frac{1}{2},M=\frac{2+1}{5+2}=\frac{3}{7}$，找到了。
 复杂度分析，注意一个特殊情况，每次拐头，区间大小会缩减到 $1/5$ 以下：
 
 初始：
+
 $L=\frac{a}{b},R=\frac{c}{d}$
 
 向左走：
+
 $L=\frac{a}{b},R=\frac{a+c}{b+d}$
 
 向右走：
+
 $L=\frac{2a+c}{2b+d},R=\frac{a+c}{b+d}$
 
 初始时的区间大小 $\frac{c}{d}-\frac{a}{b}=\frac{bc-ad}{bd}$
@@ -75,7 +78,6 @@ $\begin{bmatrix} a & c \\ b & d \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 1 & 1 \en
 同理向左一步相当于乘以了矩阵
 
 $\begin{bmatrix} a & c \\ b & d \end{bmatrix} \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} a & a+c \\ b & b+d \end{bmatrix}$
-
 
 ## 特别性质
 

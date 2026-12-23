@@ -29,6 +29,7 @@ void add(int k) { // 取决于具体要求
 ```
 
 第一轮dfs确定dfs序、确定重儿子。
+
 ```cpp
 void dfs1(int node) {
     L[node] = ++ts, idx[ts] = node;
@@ -51,6 +52,7 @@ void dfs1(int node) {
 这里利用 dfs 序进行快速区间 add 和 del。
 
 keep 记录当前结点是否是重儿子，重儿子 keep；轻儿子不 keep，结束时需要清空。
+
 ```cpp
 void dfs2(int node, int keep) {
     for (int nxt : g[node])
